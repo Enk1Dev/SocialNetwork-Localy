@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localy — анархия</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar">
+            <div class="logo-sidebar">
+                <span>🗺️</span>
+                <h1>Localy</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-page="feed">
+                    <span>🏠</span> Лента
+                </button>
+                <button class="nav-item" data-page="global">
+                    <span>🌍</span> Всё
+                </button>
+                <button class="nav-item" data-page="search">
+                    <span>🔍</span> Поиск
+                </button>
+                <button class="nav-item" data-page="reels">
+                    <span>📱</span> Reels
+                </button>
+                <button class="nav-item" data-page="direct">
+                    <span>💬</span> Direct
+                    <span class="badge" id="direct-badge" style="display:none;"></span>
+                </button>
+                <button class="nav-item" data-page="notifications">
+                    <span>❤️</span> Уведомления
+                    <span class="badge" id="notif-badge" style="display:none;"></span>
+                </button>
+                <button class="nav-item" data-page="profile">
+                    <span>👤</span> Профиль
+                </button>
+            </nav>
+            
+            <div class="bottom-nav">
+                <button class="create-post-btn" id="create-post-btn">
+                    <span>➕</span> Создать
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <span>🚪</span> Выйти
+                </button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Лента (подписки) -->
+            <div id="feed-page" class="page active">
+                <div class="stories-container" id="stories-container"></div>
+                <div class="feed-header">
+                    <h2>Для вас</h2>
+                    <p>Посты от ваших подписок</p>
+                </div>
+                <div class="feed-container" id="feed-container"></div>
+            </div>
+            
+            <!-- Глобальная лента (все посты) -->
+            <div id="global-page" class="page">
+                <div class="feed-header">
+                    <h2>🌍 Всё</h2>
+                    <p>Свежие посты со всего Localy</p>
+                </div>
+                <div class="global-feed-container" id="global-feed-container"></div>
+            </div>
+            
+            <!-- Поиск пользователей -->
+            <div id="search-page" class="page">
+                <div class="search-section">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-users-input" placeholder="Поиск пользователей...">
+                    </div>
+                    <div class="search-results" id="search-results"></div>
+                </div>
+            </div>
+            
+            <!-- Reels -->
+            <div id="reels-page" class="page">
+                <div class="reels-container" id="reels-container"></div>
+            </div>
+            
+            <!-- Direct -->
+            <div id="direct-page" class="page">
+                <div class="direct-container">
+                    <div class="direct-chats" id="direct-chats"></div>
+                    <div class="direct-messages" id="direct-messages" style="display:none;">
+                        <div class="direct-header" id="direct-header"></div>
+                        <div class="messages-list" id="messages-list"></div>
+                        <div class="direct-input">
+                            <button id="emoji-btn-direct" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #888;">😊</button>
+                            <button id="sticker-btn-direct" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #888;">🎨</button>
+                            <input type="text" id="direct-message-input" placeholder="Сообщение...">
+                            <button id="direct-send-btn">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Уведомления -->
+            <div id="notifications-page" class="page">
+                <div class="notifications-container" id="notifications-container"></div>
+            </div>
+            
+            <!-- Профиль -->
+            <div id="profile-page" class="page">
+                <div class="profile-container" id="profile-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модалка создания поста -->
+    <div id="create-post-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Создать публикацию</h3>
+                <button class="modal-close" onclick="closeCreatePostModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="post-image-upload">
+                    <label class="upload-btn">
+                        📷 Выбрать фото
+                        <input type="file" id="post-image-input" accept="image/*" style="display:none">
+                    </label>
+                    <div id="post-image-preview" class="image-preview" style="display:none;"></div>
+                </div>
+                <textarea id="post-text-input" placeholder="Напишите подпись..."></textarea>
+                <input type="text" id="post-location-input" placeholder="Добавить место">
+                <button id="submit-post-btn">Опубликовать</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модалка комментариев -->
+    <div id="comments-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Комментарии</h3>
+                <button class="modal-close" onclick="closeCommentsModal()">✕</button>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+            <div class="comment-input">
+                <input type="text" id="comment-text" placeholder="Написать комментарий...">
+                <button id="send-comment-btn">➤</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модалка сторис -->
+    <div id="story-modal" class="modal story-modal" style="display:none;">
+        <div class="story-content">
+            <button class="story-close" onclick="closeStoryModal()">✕</button>
+            <div class="story-image" id="story-image"></div>
+            <div class="story-text" id="story-text"></div>
+        </div>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/feed.js"></script>
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/stories.js"></script>
+    <script src="/static/js/reels.js"></script>
+    <script src="/static/js/profile.js"></script>
+    <script src="/static/js/direct.js"></script>
+    <script src="/static/js/notifications.js"></script>
+    <script src="/static/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localy</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <span>🗺️</span>
+                <h1>Localy</h1>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" id="login-tab-btn">Вход</button>
+                <button class="tab-btn" id="register-tab-btn">Регистрация</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <input type="text" id="login-username" placeholder="Имя пользователя" autocomplete="off">
+                <input type="password" id="login-password" placeholder="Пароль">
+                <button type="submit">Войти</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <input type="text" id="reg-username" placeholder="Имя пользователя" autocomplete="off">
+                <input type="text" id="reg-name" placeholder="Ваше имя" autocomplete="off">
+                <input type="password" id="reg-password" placeholder="Пароль">
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <div class="error-message" id="error-message"></div>
+        </div>
+    </div>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

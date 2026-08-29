@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localy — Админ панель</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: #1A1A1A;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #2A2A2A;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #FF2E5E, #7000FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card p {
+            color: #888;
+            font-size: 13px;
+        }
+        
+        .users-table {
+            width: 100%;
+            background: #1A1A1A;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #2A2A2A;
+        }
+        
+        .users-table th, .users-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #2A2A2A;
+        }
+        
+        .users-table th {
+            background: #2A2A2A;
+            color: #FF2E5E;
+        }
+        
+        .verify-btn, .admin-btn, .delete-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 0 4px;
+        }
+        
+        .verify-btn {
+            background: linear-gradient(135deg, #FF2E5E, #7000FF);
+            color: white;
+        }
+        
+        .admin-btn {
+            background: #2A2A2A;
+            color: #F5F5F5;
+        }
+        
+        .delete-btn {
+            background: #FF2E5E;
+            color: white;
+        }
+        
+        .verified-badge {
+            color: #FF2E5E;
+            font-size: 18px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 10px 24px;
+            background: #1A1A1A;
+            border: none;
+            border-radius: 40px;
+            color: #888;
+            cursor: pointer;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FF2E5E, #7000FF);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .admin-card {
+            background: #1A1A1A;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #2A2A2A;
+        }
+        
+        .admin-card h3 {
+            margin-bottom: 16px;
+            color: #F5F5F5;
+        }
+        
+        .admin-card input, .admin-card select {
+            padding: 10px;
+            background: #2A2A2A;
+            border: none;
+            border-radius: 12px;
+            color: white;
+        }
+        
+        .boost-btn {
+            background: linear-gradient(135deg, #FF2E5E, #7000FF);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .result-message {
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        
+        .result-success { color: #4CAF50; }
+        .result-error { color: #FF2E5E; }
+        .result-warning { color: #FFD700; }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar">
+            <div class="logo-sidebar">
+                <span>🗺️</span>
+                <h1>Localy Admin</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item" onclick="location.href='/'">← На главную</button>
+            </nav>
+        </div>
+        
+        <div class="main-content">
+            <div class="admin-container">
+                <h1 style="margin-bottom: 30px;">Админ панель</h1>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="stats">📊 Статистика</button>
+                    <button class="tab-btn" data-tab="users">👥 Пользователи</button>
+                    <button class="tab-btn" data-tab="boost">🚀 Накрутка</button>
+                </div>
+                
+                <!-- Статистика -->
+                <div id="stats-tab" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="total-users">0</h3>
+                            <p>Всего пользователей</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="total-posts">0</h3>
+                            <p>Всего постов</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="verified-users">0</h3>
+                            <p>Верифицированных</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="total-follows">0</h3>
+                            <p>Всего подписок</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="total-messages">0</h3>
+                            <p>Сообщений в чатах</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="today-posts">0</h3>
+                            <p>Постов сегодня</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="new-users-today">0</h3>
+                            <p>Новых сегодня</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Пользователи -->
+                <div id="users-tab" class="tab-content">
+                    <div class="admin-card">
+                        <h3>🔍 Поиск пользователей</h3>
+                        <input type="text" id="admin-search-input" placeholder="Поиск по имени или username..." style="width: 100%;">
+                    </div>
+                    <div class="users-table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr><th>Аватар</th><th>Имя</th><th>Username</th><th>Дата</th><th>Верификация</th><th>Админ</th><th>Подписчики</th><th>Действия</th></tr>
+                            </thead>
+                            <tbody id="admin-users-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Накрутка -->
+                <div id="boost-tab" class="tab-content">
+                    <div class="admin-card">
+                        <h3>🎯 Накрутка подписчиков</h3>
+                        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                            <input type="text" id="boost-username" placeholder="Username пользователя" style="flex: 1;">
+                            <input type="number" id="boost-count" placeholder="Количество" value="5" min="1" max="100" style="width: 120px;">
+                            <button class="boost-btn" id="boost-btn">➕ Накрутить</button>
+                        </div>
+                        <div id="boost-result" class="result-message"></div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3>📨 Рассылка всем пользователям</h3>
+                        <textarea id="broadcast-message" rows="3" placeholder="Текст сообщения..." style="width: 100%; padding: 12px; background: #2A2A2A; border: none; border-radius: 12px; color: white; margin-bottom: 12px;"></textarea>
+                        <button class="boost-btn" id="broadcast-btn">📢 Отправить рассылку</button>
+                        <div id="broadcast-result" class="result-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
